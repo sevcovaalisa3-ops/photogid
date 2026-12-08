@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Статьи · Фотогид</title><link rel="stylesheet" href="../assets/secondary-style.css"><link rel="stylesheet" href="content.css"><link rel="stylesheet" href="../assets/site-interactions.css">
+<link rel="stylesheet" href="../assets/auth-modal.css"></head><body><div data-header></div><main class="wrap ab-page ar-page"><div class="ar-head"><header class="ab-head ar-left"><div class="ab-crumbs"><a class="ab-back" href="../home/"><img src="../assets/back-arrow.svg" style="transform:none" alt="">На главную</a><span class="ab-slash">/</span><h1 class="ab-h1">Статьи</h1></div><p class="ab-txt">Разбираем стили, локации и подготовку к съёмке, чтобы вам было проще найти идею, определиться с концепцией и собрать понятный бриф.</p></header><div class="ar-pop"><span class="ar-pop-label">Недавние:</span><div class="ar-filters" id="filters"></div></div></div><div class="ar-grid" id="articles"></div><button class="ar-more" id="more" aria-controls="articles" aria-expanded="false">Показать ещё</button></main><div data-footer></div><script src="../assets/figma-cta-art.js"></script><script src="../assets/secondary-common.js"></script><script src="articles-data.js"></script><script>shell('Статьи');
+const topics=['Стили съёмки','Локации','Подготовка','Бриф','Сезоны'];
+const filters=document.getElementById('filters'),articles=document.getElementById('articles'),more=document.getElementById('more');
+let filter=null,expanded=false;
+const card=a=>`<a class="ar-card" href="article.html?id=${a.id}"><div class="ar-top"><img src="../assets/${a.img}" alt="${a.title}" style="object-position:${a.pos}" loading="lazy"><div class="ar-row"><span class="ar-tag" data-tag="${a.tag}">${a.tag}</span><small>${a.date}</small></div><h3>${a.title}</h3></div><div class="ar-down"><p>${a.sum}</p><span class="ar-btn"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.7 5a.63.63 0 0 1 .89 0l4.47 4.44a.78.78 0 0 1 0 1.12l-4.47 4.47a.63.63 0 0 1-.89-.89l3.52-3.51H3.4a.63.63 0 1 1 0-1.25h11.83L11.7 5.86a.63.63 0 0 1 0-.86z" fill="currentColor"/></svg></span></div></a>`;
+function render(){
+  const matching=ARTICLES.filter(a=>!filter||a.tag===filter);
+  const list=expanded?matching:matching.slice(0,8);
+  articles.innerHTML=list.map(card).join('');
+  more.hidden=expanded||matching.length<=8;
+  more.setAttribute('aria-expanded',expanded);
+}
+filters.innerHTML=topics.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=filter===b.textContent?null:b.textContent;expanded=false;
+  for(const o of filters.children){const on=o.textContent===filter;o.classList.toggle('active',on);o.setAttribute('aria-pressed',on)}render();});
+more.addEventListener('click',()=>{expanded=true;render();});
+render();
+</script><script src="../assets/site-interactions.js"></script><script src="../assets/auth-modal.js"></script>
+</body></html>

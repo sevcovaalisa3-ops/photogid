@@ -1,0 +1,51 @@
+@import url('fonts/fonts.css');
+
+html { scroll-behavior: smooth; }
+a, button, .choice, input, textarea, select {
+  transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, filter .18s ease-out;
+}
+button:disabled, input:disabled { cursor: default; }
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #363fdb;
+  outline-offset: 3px;
+}
+:where(.btn-blue, .primary, .pill, .pill-dark):active { filter: brightness(.83); }
+@keyframes show-page { from { opacity: 0; } to { opacity: 1; } }
+body { animation: show-page .25s ease-out; }
+
+.mobile-menu-dialog {
+  position: fixed;
+  inset: 0;
+  padding: 26px 20px;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: #f3f3f3;
+  color: #14172d;
+  font-family: Onest, Arial, sans-serif;
+}
+.mobile-menu-dialog[open] { display: flex; flex-direction: column; animation: show-page .25s ease-out; }
+.mobile-menu-head { display: flex; align-items: center; gap: 12px; }
+.mobile-menu-head img, .mobile-menu-close { width: 40px; height: 40px; }
+.mobile-menu-close { border: 0; border-radius: 50%; color: #14172d; background: #e5e5e5; font-size: 25px; }
+.mobile-menu-dialog nav { margin: 40px 0 24px; display: grid; gap: 8px; }
+.mobile-menu-dialog nav a { display: flex; justify-content: space-between; padding: 14px 16px; border-radius: 12px; background: white; }
+.mobile-menu-dialog nav a:hover { color: #363fdb; }
+.mobile-menu-auth { display: flex; gap: 12px; flex-wrap: wrap; }
+.mobile-menu-auth a { padding: 12px 20px; border-radius: 28px; background: #e5e5e5; }
+.mobile-menu-auth a:first-child { background: #14172d; color: white; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.mobile-menu-dialog { background: #e5e5e5; }
+.mobile-menu-head { gap: 20px; }
+.mobile-menu-close { width: 32px; height: 32px; background: transparent; padding: 0; }
+.mobile-menu-dialog nav { margin: 24px 0; text-align: center; gap: 16px; }
+.mobile-menu-dialog nav a { display: block; padding: 4px; background: transparent; font: 14px Afacad, Arial, sans-serif; }
+.mobile-menu-auth { display: grid; text-align: center; gap: 16px; }
+.mobile-menu-auth a { font: 15px Afacad, Arial, sans-serif; padding: 10px 20px; }
+.mobile-menu-auth a:first-child { box-shadow: inset 0 8px 18px -2px #ffffff80,0 8px 10px #0002; }

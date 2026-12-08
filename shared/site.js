@@ -1,0 +1,1 @@
+const ROOT=new URL('../',document.currentScript.src);const href=p=>new URL(p,ROOT).href;document.querySelectorAll('[data-route]').forEach(a=>a.href=href(a.dataset.route));document.querySelector('.mobile-toggle')?.addEventListener('click',()=>document.querySelector('.mobile-panel')?.classList.toggle('open'));

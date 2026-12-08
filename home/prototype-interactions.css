@@ -1,0 +1,155 @@
+html { color: #14172d; }
+body { margin: 0; background: #f5f5f5; }
+.design-viewport { width: 100%; overflow: clip; }
+.design-board { position: relative; margin-inline: auto; zoom: var(--design-scale, 1); }
+.desktop-board { width: 1920px; height: 5257px; background: #f5f5f5; }
+.mobile-board { display: none; width: 360px; height: calc(4535px + var(--faq-growth, 0px)); }
+.design-grid { display: flex; justify-content: space-between; pointer-events: none; }
+.design-grid i { width: 1px; margin-inline: -0.5px; background: repeating-linear-gradient(to bottom, #cbcbcb 0 8px, transparent 8px 16px); }
+.font-design-onest { font-family: Onest, Arial, sans-serif; }
+.font-design-afacad { font-family: Afacad, Arial, sans-serif; }
+.font-design-playfair { font-family: Playfair, Georgia, serif; }
+.design-burger, .design-question [role="button"] { cursor: pointer; }
+.design-viewport a:hover { filter: brightness(.92); }
+.design-viewport a:focus-visible, .design-viewport button:focus-visible, .design-question [role="button"]:focus-visible {
+  outline: 2px solid #363fdb;
+  outline-offset: 3px;
+}
+.design-question [role="button"]:hover p:first-child { color: #363fdb; }
+.design-question [role="button"][aria-expanded="true"] p:first-child { color: #363fdb; }
+.design-question[data-name="Question_close"] [data-name="left"] { border: 1px solid transparent; border-right: 0; }
+.design-question[data-name="Question_close"] [data-name="right"] { border: 1px solid transparent; border-left: 0; }
+.design-question[data-name="Question_close"]:has([aria-expanded="true"]) [data-name="left"],
+.design-question[data-name="Question_close"]:has([aria-expanded="true"]) [data-name="right"] { border-color: #363fdb; }
+.design-question[data-name="Question_close"]:has([aria-expanded="true"]) [data-name="icon/chevron"],
+.design-question[data-name="Question_open"]:has([aria-expanded="false"]) [data-name="icon/chevron"] {
+  transform: rotate(180deg);
+}
+.design-question[data-name="Question_open"]:has([aria-expanded="false"]) [data-name="right"],
+.design-question[data-name="Question_open"]:has([aria-expanded="false"]) [data-name="left"] { border-color: transparent; }
+.design-answer { color: #696969; font: 400 15px/normal Afacad, Arial, sans-serif; }
+.design-answer-stack { min-width: 0; flex: 1; }
+.design-answer-stack .design-answer:not([hidden]) { margin-top: 8px; }
+.design-carousel {
+  display: flex;
+  box-sizing: content-box;
+  width: 100%;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  padding-block: 14px;
+  margin-block: -14px;
+}
+.design-carousel > a { flex-shrink: 0; scroll-snap-align: start; }
+@media (max-width: 700px) {
+  .desktop-board { display: none; }
+  .mobile-board { display: block; }
+  .mobile-board [data-node-id="4192:1276"] > * { translate: 0 var(--faq-growth, 0px); }
+  .design-answer { font-size: 14px; }
+  .design-carousel > a { width: 320px; }
+}
+
+.desktop-board [data-node-id="4860:8600"] {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 448px;
+  height: 220px;
+  margin: 22.8px 10.27px;
+  padding-top: 12px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 4px #0000001a, 0 15px 15px #00000017, 0 33px 20px #0000000d;
+  rotate: 6deg;
+}
+.desktop-board [data-node-id="4860:8610"] { pointer-events: none; }
+
+/* Ховеры по спеке: карточки поднимаются на 4px, тень как у Primary hover, появляется стрелка */
+.design-viewport [data-name="Photographer Card"],
+.design-viewport a[data-name="card_locations"],
+.design-viewport a[data-name="Categories"],
+.design-viewport .home-clickable {
+  cursor: pointer;
+  transition: transform .25s ease-out, box-shadow .25s ease-out, filter .25s ease-out;
+}
+.design-viewport a[data-name="Categories"]:hover,
+.design-viewport [data-name="card_how it works"].home-clickable:hover,
+.design-viewport [data-name="card_catalog"].home-clickable:hover,
+.design-viewport div[data-name="card_locations"].home-clickable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(54, 63, 219, .32);
+  border-radius: 12px;
+  filter: none;
+}
+.design-viewport a[data-name="Photographer Card"]::after,
+.design-viewport a[data-name="card_locations"]::after,
+.design-viewport a[data-name="Categories"]::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #363fdb url("../assets/contacts-arrow.svg") center / 18px no-repeat;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity .25s ease-out, transform .25s ease-out;
+  pointer-events: none;
+  z-index: 2;
+}
+.design-viewport a[data-name="Photographer Card"]:hover::after,
+.design-viewport a[data-name="card_locations"]:hover::after,
+.design-viewport a[data-name="Categories"]:hover::after { opacity: 1; transform: none; }
+.design-viewport a[data-name="card_locations"] a[data-name="card_locations"]::after { display: none; }
+
+/* Кнопки по спеке */
+.design-viewport a[data-name="btn/primary"] { transition: background .25s ease-out, box-shadow .25s ease-out; }
+.design-viewport a[data-name="btn/primary"]:hover {
+  background: #363fdb !important;
+  box-shadow: 0 8px 24px rgba(54, 63, 219, .32), inset 0 8px 18px rgba(255, 255, 255, .5);
+  filter: none;
+}
+.design-viewport a[data-name="btn/primary"]:active { background: #363fdb !important; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .24); }
+.design-viewport a[data-name="btn/secondary"]:hover { background: #14172d !important; box-shadow: 0 8px 24px rgba(20, 23, 45, .32); filter: none; }
+.design-viewport a[data-name="btn/secondary"]:active { background: #141934 !important; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .24); }
+.design-viewport [data-name="btn/outline"].home-clickable { transition: border-color .25s ease-out, color .25s ease-out, background .25s ease-out; }
+.design-viewport [data-name="btn/outline"].home-clickable:hover { border-color: #363fdb; color: #363fdb; }
+.design-viewport [data-name="btn/outline"].home-clickable:active { background: #e8e8e8; }
+.design-viewport .home-arrow { cursor: pointer; transition: opacity .25s ease-out, transform .25s ease-out; }
+.design-viewport .home-arrow:hover { opacity: .6; transform: scale(1.15); }
+.design-viewport a[data-name="Categories"]:active,
+.design-viewport a[data-name="Photographer Card"]:active,
+.design-viewport a[data-name="card_locations"]:active { transform: translateY(-1px); }
+
+/* FAQ: синий только на ховере и у раскрытого вопроса */
+.design-question[data-name="Question_open"]:has([aria-expanded="false"]) [role="button"] p:first-child { color: #14172d; }
+.design-question [role="button"]:hover p:first-child,
+.design-question [role="button"][aria-expanded="true"] p:first-child { color: #363fdb !important; background: none !important; -webkit-text-fill-color: #363fdb; }
+.design-question[data-name="Question_open"]:has([aria-expanded="false"]) [data-name="left"],
+.design-question[data-name="Question_open"]:has([aria-expanded="false"]) [data-name="right"] { border-color: transparent !important; }
+.design-question > div:nth-child(2) { transition: none; }
+.faq-photo-toggle { opacity: 0; visibility: hidden; transition: opacity .3s ease-out, translate .3s ease-out, visibility 0s .3s; }
+.faq-photo-toggle.is-shown { opacity: 1; visibility: visible; transition: opacity .3s ease-out, translate .3s ease-out; }
+.design-question[data-name="Question_open"]:has([aria-expanded="false"]) [data-name="icon/chevron"] img { filter: brightness(0) invert(.6); }
+
+/* FAQ 360: пунктир внутри карточки, отступ 9.5px сверху и снизу как в макете */
+.design-question > div:nth-child(2) { position: relative; z-index: 1; align-self: stretch; height: auto !important; width: 1px; margin: 9.5px -0.5px; background: repeating-linear-gradient(to bottom, #929298 0 10px, transparent 10px 20px); }
+.design-question > div:nth-child(2) > * { display: none; }
+.design-question:has([aria-expanded="true"]) > div:nth-child(2) { background: repeating-linear-gradient(to bottom, #363fdb 0 10px, transparent 10px 20px); }
+
+/* FAQ: фото из портфолио на полароиде */
+.faq-portfolio-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 18%; }
+/* hover 4820:258: the halves get a blue stroke and the dashed divider turns blue, no lift, no glow, no extra arrow */
+@media (hover:hover){
+.design-viewport a[data-name="Photographer Card"]:hover,
+.design-viewport a[data-name="card_locations"]:hover{transform:none}
+.design-viewport a[data-name="Photographer Card"]:hover{filter:none}
+.design-viewport a[data-name="card_locations"]:hover{filter:drop-shadow(0 93px 13px #0000) drop-shadow(0 59px 12px #00000003) drop-shadow(0 33px 10px #0000000d) drop-shadow(0 15px 7.5px #00000017) drop-shadow(0 4px 4px #0000001a)}
+.design-viewport a[data-name="Photographer Card"]:hover::after,
+.design-viewport a[data-name="card_locations"]:hover::after{opacity:0}
+.design-viewport :is(a[data-name="Photographer Card"],a[data-name="card_locations"]):hover>[data-name="top"]{box-shadow:inset 1px 0 #363fdb,inset -1px 0 #363fdb,inset 0 1px #363fdb}
+.design-viewport :is(a[data-name="Photographer Card"],a[data-name="card_locations"]):hover>:is([data-name="down"],[data-name="card_locations"]){box-shadow:inset 1px 0 #363fdb,inset -1px 0 #363fdb,inset 0 -1px #363fdb}
+.design-viewport :is(a[data-name="Photographer Card"],a[data-name="card_locations"]):hover>[data-name="Divider"]>div{background:repeating-linear-gradient(90deg,#363fdb 0 10px,transparent 10px 20px) -5px 0/auto 1px repeat-x!important}
+}

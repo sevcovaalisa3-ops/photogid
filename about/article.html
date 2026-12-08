@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Статья · Фотогид</title><link rel="stylesheet" href="../assets/secondary-style.css"><link rel="stylesheet" href="content.css"><link rel="stylesheet" href="../assets/site-interactions.css">
+<link rel="stylesheet" href="../assets/auth-modal.css"><style id="fontfix">.post .crumb,.post .crumb a,.crumb,.crumb a{color:#6d6d73}
+</style></head><body><div data-header></div>
+<main class="wrap article-page"><div class="crumb"><a href="../home/" style="display:inline-flex;align-items:center;gap:4px"><img class="back-ico" src="../assets/back-arrow.svg" width="16" height="16" alt="">На главную</a>　/　<a href="articles.html">Статьи</a>　/　<span id="crumb-title"></span></div>
+<article class="post"><header class="post-head"><div class="post-meta"><span class="tag" id="tag"></span> <small id="date"></small></div><h1 class="page-title" id="title"></h1><p class="intro" id="lead"></p></header>
+<img class="post-cover" id="cover" alt=""><div class="post-body card" id="body"></div>
+<div class="post-actions"><a class="primary" id="cta" href="../brief/"></a><a class="post-back" href="articles.html">Все статьи</a></div></article>
+<section class="post-more"><h2 class="section-title">Читайте <em class="accent">также</em></h2><div class="ar-grid post-related" id="related"></div></section></main>
+<div data-footer></div><script src="../assets/figma-cta-art.js"></script><script src="../assets/secondary-common.js"></script><script src="articles-data.js"></script><script>shell('Статьи');
+const id=new URLSearchParams(location.search).get('id');
+const i=Math.max(0,ARTICLES.findIndex(a=>a.id===id)),a=ARTICLES[i];
+document.title=a.title+' · Фотогид';
+const $=x=>document.getElementById(x);
+$('crumb-title').textContent=a.title;$('tag').textContent=a.tag;$('date').textContent=a.date;$('title').textContent=a.title;$('lead').textContent=a.sum;
+$('cover').src='../assets/'+a.img;$('cover').alt=a.title;$('cover').style.objectPosition=a.pos;
+$('body').innerHTML=a.body.map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join('');
+$('cta').innerHTML=a.cta[0]+' <span aria-hidden="true">→</span>';$('cta').href=a.cta[1];
+const rel=[1,2,3].map(k=>ARTICLES[(i+k*3)%ARTICLES.length]);
+$('related').innerHTML=rel.map(a=>`<a class="ar-card" href="article.html?id=${a.id}"><div class="ar-top"><img src="../assets/${a.img}" alt="${a.title}" style="object-position:${a.pos}" loading="lazy"><div class="ar-row"><span class="ar-tag">${a.tag}</span><small>${a.date}</small></div><h3>${a.title}</h3></div><div class="ar-down"><p>${a.sum}</p><span class="ar-btn"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M11.7 5a.63.63 0 0 1 .89 0l4.47 4.44a.78.78 0 0 1 0 1.12l-4.47 4.47a.63.63 0 0 1-.89-.89l3.52-3.51H3.4a.63.63 0 1 1 0-1.25h11.83L11.7 5.86a.63.63 0 0 1 0-.86z" fill="currentColor"/></svg></span></div></a>`).join('');
+</script>
+<script src="../assets/site-interactions.js"></script><script src="../assets/auth-modal.js"></script>
+</body></html>

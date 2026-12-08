@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Создание брифа · Фотогид</title><link rel="stylesheet" href="../assets/secondary-style.css"><link rel="stylesheet" href="brief.css"><link rel="stylesheet" href="../assets/site-interactions.css">
+<link rel="stylesheet" href="../assets/auth-modal.css"></head><body><div data-header></div><main class="wrap"><div id="brief-editor"><div class="crumb"><a href="../home/" style="display:inline-flex;align-items:center;gap:4px"><img class="back-ico" src="../assets/back-arrow.svg" width="16" height="16" alt="">На главную</a>　<span class="crumb-sep">/</span></div><h1 class="page-title">Создание <em>брифа</em></h1><p class="intro">Используйте фильтры слева, выберите подходящие референсы, затем локацию и фотографа, укажите детали и соберите бриф на основе вашего выбора.</p><p class="intro-count">Выбрано для брифа: <b id="count-top">0</b></p><form class="brief-layout" id="brief-form"><aside class="filters"><p class="filters-count">Выбрано для брифа: <b id="count">0</b></p><details open><summary>Категория</summary><div class="opts"><label><input type="radio" name="category" value="Семейная" checked> Семейная</label><label><input type="radio" name="category" value="Архитектура"> Архитектура</label><label><input type="radio" name="category" value="Венчание"> Венчание</label><label><input type="radio" name="category" value="Гендер-пати"> Гендер-пати</label><label><input type="radio" name="category" value="Love Story"> Love Story</label><label><input type="radio" name="category" value="Персональная"> Персональная</label><label><input type="radio" name="category" value="Свадебная"> Свадебная</label><label><input type="radio" name="category" value="Крестины"> Крестины</label><label><input type="radio" name="category" value="Беременность"> Беременность</label><label><input type="radio" name="category" value="Детская"> Детская</label></div></details><div class="people"><p>Кол-во людей</p><div class="dual-range"><input type="range" min="1" max="10" value="1" id="people-min" aria-label="Минимум людей"><input type="range" min="1" max="10" value="10" id="people" aria-label="Максимум людей"></div><span id="people-value" class="sr-only">от 1 до 10</span></div><label class="switch">Рекомендуемые фотографы <input type="checkbox" checked></label><details open><summary>Настроение съемки</summary><div class="opts"><label><input type="checkbox"> Спокойное</label><label><input type="checkbox"> Весёлое</label><label><input type="checkbox"> Вайбовое</label><label><input type="checkbox"> Кринж</label></div></details><details><summary>Локация</summary><div class="opts"><label><input type="checkbox"> В помещении</label><label><input type="checkbox"> На улице</label></div></details><details><summary>Одежда</summary><div class="opts"><label><input type="checkbox"> Повседневная</label><label><input type="checkbox"> Праздничная</label></div></details><details><summary>Предпочтение по ретуши</summary><div class="opts"><label><input type="checkbox"> Естественная</label><label><input type="checkbox"> Художественная</label></div></details><details><summary>Повод</summary><div class="opts"><label><input type="checkbox"> Праздник</label><label><input type="checkbox"> Для себя</label></div></details><details><summary>Сезон</summary><div class="opts"><label><input type="checkbox"> Зима</label><label><input type="checkbox"> Лето</label></div></details><button id="reset" type="button">Сбросить фильтры</button></aside><div><section class="brief-section"><h2><span class="sec-ic ic-refs" aria-hidden="true"></span>Визуальные <em>референсы</em></h2><p>Можно выбрать несколько</p><p id="selection-error" class="selection-error" role="alert" tabindex="-1" hidden>Выберите хотя бы один визуальный референс.</p><div class="grid brief-cards" id="refs"></div><button class="more-choices" type="button" aria-controls="refs" data-expand="refs">Показать ещё</button></section><section class="brief-section"><h2><span class="sec-ic ic-loc" aria-hidden="true"></span>Подходящие <em>локации</em></h2><p>Можно выбрать 1</p><div class="grid brief-cards" id="locations"></div><button class="more-choices" type="button" aria-controls="locations" data-expand="locations">Показать ещё</button></section><section class="brief-section"><h2><span class="sec-ic ic-pro" aria-hidden="true"></span>Профессиональные <em>фотографы</em></h2><p>Можно выбрать 1</p><div class="grid brief-cards" id="pros"></div><button class="more-choices" type="button" aria-controls="pros" data-expand="pros">Показать ещё</button></section><section class="brief-section"><h2><span class="sec-ic ic-det" aria-hidden="true"></span>Укажите <em>детали</em> съемки (по желанию)</h2><textarea id="details" placeholder="Хочу как на пинтересте, но ещё лучше..."></textarea></section><button class="pill full" id="make" type="submit">Собрать бриф по выбранным параметрам</button>
+</div></form></div>
+<section id="result" hidden>
+  <div class="crumb"><a href="../catalog/" style="display:inline-flex;align-items:center;gap:4px"><img class="back-ico" src="../assets/back-arrow.svg" width="16" height="16" alt="">На страницу каталога</a><span class="crumb-sep" aria-hidden="true">/</span></div>
+  <h1 class="page-title">Бриф <em>готов</em></h1>
+  <div class="ready-intro"><p class="intro">Мы собрали вашу идею на основе выбранных референсов, локации и фотографа.</p><span>Выбрано для брифа: <strong id="result-count"></strong></span></div>
+  <div class="ready-layout">
+    <aside class="ready-sidebar">
+      <section class="card ready-panel">
+        <h2><span class="ready-title">Ссылка на бриф</span><span class="ready-arrow" aria-hidden="true"></span></h2>
+        <p id="share-link" class="ready-link"></p>
+        <div class="ready-actions">
+          <button class="primary" type="button" id="copy-link">Скопировать ссылку</button>
+          <button class="outline-button" type="button" id="copy-text">Скопировать текст брифа</button>
+        </div>
+      </section>
+      <section class="card ready-panel ready-pro"><div><p>Выбранный фотограф</p><a id="chosen-photographer" class="profile-link" href="../photographer/"></a></div><span class="ready-pro-btn" aria-hidden="true"></span></section>
+      <section class="card ready-panel"><h2>Примененные фильтры</h2><ul id="result-filters"></ul></section>
+    </aside>
+    <div class="ready-content">
+      <h2 id="brief-name" class="ready-name"></h2>
+      <p id="brief-desc" class="choice-description"></p>
+      <h3>Концепция</h3>
+      <div id="result-photos"></div>
+      <p id="brief-summary" class="card ready-panel"></p>
+      <div id="alternate-content" hidden>
+        <h3>Рекомендуемые фотографы</h3>
+        <div id="alternate-photographers" class="grid brief-cards"></div>
+        <h3>Подходящие локации</h3>
+        <div id="alternate-locations" class="grid brief-cards"></div>
+      </div>
+      <p id="copy-status" role="status"></p>
+    </div>
+  </div>
+</section>
+</main><div data-footer></div>
+<script src="../assets/figma-cta-art.js"></script><script src="../assets/secondary-common.js"></script>
+<script src="brief.js"></script>
+<script src="../assets/site-interactions.js"></script><script src="../assets/auth-modal.js"></script>
+</body></html>
